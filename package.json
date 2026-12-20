@@ -1,0 +1,20 @@
+{
+  "name": "threejs-goldengate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive Golden Gate Bridge built with Three.js",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "qa": "node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "keywords": ["three.js", "webgl", "golden-gate-bridge", "san-francisco", "california", "bridge", "3d", "procedural"],
+  "license": "MIT",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.64.1",
+    "three": "^0.160.1"
+  }
+}

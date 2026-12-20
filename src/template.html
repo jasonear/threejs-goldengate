@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#080d18" />
+  <meta name="description" content="基于 Three.js 的金门大桥可交互三维场景：悬索桥主塔、主缆与吊索、桥面车流、金门海峡与旧金山天际线，支持晴昼 / 暮色 / 夜幕与海雾。" />
+  <title>金门大桥 · Golden Gate Bridge — Three.js 交互场景</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1424'/%3E%3Cpath d='M4 22c6-9 18-9 24 0M9 22V9m14 13V9M6 24h20M9 13c4 4 10 4 14 0' fill='none' stroke='%23ff7a4d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>/*__STYLE__*/</style>
+</head>
+<body data-mode="day">
+  <canvas id="scene" aria-label="金门大桥三维场景"></canvas>
+  <div id="labels" class="labels"></div>
+
+  <header class="hero">
+    <div class="eyebrow"><span class="diamond"></span>SAN FRANCISCO<span class="sep">·</span>CALIFORNIA<span class="sep">·</span>OPENED 1937</div>
+    <h1><span class="en">Golden Gate Bridge</span><span class="zh">金门大桥</span></h1>
+    <p class="lede">国际橙的悬索桥横跨金门海峡——两座 227 米的装饰艺术桥塔，用两根主缆托起 1,280 米的钢结构主跨。</p>
+    <ul class="facts">
+      <li><b>1,280<small>m</small></b><span>主跨</span></li>
+      <li><b>227<small>m</small></b><span>桥塔高</span></li>
+      <li><b>67<small>m</small></b><span>桥面离水</span></li>
+    </ul>
+  </header>
+
+  <aside class="panel" aria-label="场景控制">
+    <section>
+      <div class="sec-head"><span><i>ORA</i> 光线</span><span class="sec-hint" id="clockHint">晴昼</span></div>
+      <div class="grid g3">
+        <button class="btn mode-btn" data-mode="day">晴昼</button>
+        <button class="btn mode-btn" data-mode="dusk">暮色</button>
+        <button class="btn mode-btn" data-mode="night">夜幕</button>
+      </div>
+    </section>
+    <section>
+      <div class="sec-head"><span><i>VEDUTE</i> 观景</span><span class="sec-hint">6 机位</span></div>
+      <div class="grid g2">
+        <button class="btn view-btn" data-view="hero">全景</button>
+        <button class="btn view-btn" data-view="deck">桥面</button>
+        <button class="btn view-btn" data-view="top">塔顶</button>
+        <button class="btn view-btn" data-view="under">桥下</button>
+        <button class="btn view-btn" data-view="sunset">落日</button>
+        <button class="btn view-btn" data-view="aerial">俯瞰</button>
+      </div>
+    </section>
+    <section>
+      <div class="sec-head"><span><i>SCENA</i> 场景</span><span class="sec-hint" id="objHint">实时生成</span></div>
+      <div class="grid g2">
+        <button class="btn toggle-btn" id="fogBtn">海雾</button>
+        <button class="btn toggle-btn on" id="trafficBtn">车流</button>
+        <button class="btn toggle-btn" id="labelsBtn">地标标注</button>
+        <button class="btn toggle-btn" id="rotateBtn">自动旋转</button>
+        <button class="btn ghost-btn wide" id="resetBtn">全部复位</button>
+      </div>
+    </section>
+  </aside>
+
+  <article class="info-card" id="infoCard" aria-live="polite">
+    <button class="info-close" id="infoClose" aria-label="关闭">×</button>
+    <div class="info-kicker" id="infoKicker"></div>
+    <h3 id="infoTitle"></h3>
+    <div class="info-it" id="infoIt"></div>
+    <dl class="info-stats" id="infoStats"></dl>
+    <p id="infoDesc"></p>
+    <div class="info-foot">点击其它地标继续浏览 · 点击空白处关闭</div>
+  </article>
+
+  <footer class="status">
+    <div class="st-left"><span class="gold-dot"></span>旧金山 · 金门海峡<em>GOLDEN GATE BRIDGE</em></div>
+    <div class="st-mid"><span>主跨 1,280 m</span><span>全长 2,737 m</span><span>两根主缆 Ø 0.92 m</span><span>通车 1937.5.27</span></div>
+    <div class="st-right"><span id="fps">60</span> FPS <em>· 拖动旋转 · 滚轮缩放 · 右键平移 · 点击地标</em></div>
+  </footer>
+
+  <div id="loading">
+    <div class="load-mark"><span></span><span></span><span></span><span></span></div>
+    <div class="load-title">GOLDEN GATE BRIDGE</div>
+    <div class="load-sub">正在架设桥塔与主缆，升起金门海雾…</div>
+  </div>
+
+  <script>/*__SCRIPT__*/</script>
+</body>
+</html>
